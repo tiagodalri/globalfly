@@ -1238,6 +1238,11 @@ body.wb { overflow-x: hidden; }
   .wb-heroi-texto > .wb-com { order: 3; margin-top: 0; }
   .wb-heroi-texto > .wb-video { order: 4; }
 }
+
+/* com VSL (30/11): o vídeo fica no lugar da foto, em cima do formulário, na primeira tela */
+.com-vsl .wb-heroi-lado .wb-protagonista, .com-vsl .wb-heroi-movel { display: none; }
+.wb-heroi-lado .wb-vsl { margin-bottom: 16px; }
+.com-vsl .wb-heroi-texto { padding-top: clamp(8px, 2vw, 24px); }
 </style>
 </head>
 <body class="wb">
@@ -1251,10 +1256,10 @@ body.wb { overflow-x: hidden; }
       <h1 id="titulo" class="wb-h1">Uma renda em <span class="wb-ouro">dólar</span> sem largar o que você faz hoje</h1>
       <p class="wb-lide">Você que roda de aplicativo, faz entrega, trabalha no balcão ou no salão: nesta aula, <b data-eu="nome">Naor Bezerra</b> mostra na tela como uma I.A. opera no mercado em dólar, e como você começa <b>sem pagar adesão</b>, com pouco.</p>
       <p class="wb-com"><img src="/superlive/img/victor.webp" alt="" width="400" height="400" data-foto-outro="rosto" /><span>Com participação de <b data-outro="nome">Victor Cordeiro</b></span></p>
-      <div class="wb-video" data-vsl hidden></div>
     </div>
     <div class="wb-heroi-lado">
       <figure class="wb-protagonista"><img src="/superlive/img/naor-estudio.webp" alt="Naor Bezerra" width="1400" height="1400" fetchpriority="high" data-foto-eu="estudio" /></figure>
+      <div class="wb-video wb-vsl" data-vsl hidden></div>
       <form class="wb-cartao" id="form" novalidate>
         <h2>Garanta a sua vaga</h2>
         <p class="sub">Grátis. Leva menos de 1 minuto. No próximo passo você escolhe o horário.</p>
@@ -1633,7 +1638,9 @@ var WB = (function () {
   var EU = PESSOAS[DONO], OUTRO = PESSOAS[DONO === 'n' ? 'v' : 'n']
   var WHATSAPP = { n: '5511927067387', v: '5511915181394' }
   var VIDEOS = {
-    vsl: null,
+    // 30/11/2026 (Tiago): enquanto a VSL curta nova não sai, a VSL atual do Naor (a parte 1 da /n/trafego) ocupa o campo
+    vsl: 'https://wonxykovfvfnuhzpqsle.supabase.co/storage/v1/object/public/aulas/globalfly/vsl-trafego/naor-1-v1.mp4',
+    capaVsl: '/aulas-globalfly/vsl/naor-1.webp',
     aula: null,
     ativar: null,
   }
@@ -1791,7 +1798,8 @@ var WB = (function () {
   </script>
   <script>
     WB.pintar()
-    WB.player(document.querySelector('[data-vsl]'), WB.VIDEOS.vsl, WB.EU.estudio)
+    if (WB.VIDEOS.vsl) document.body.classList.add('com-vsl')
+    WB.player(document.querySelector('[data-vsl]'), WB.VIDEOS.vsl, WB.VIDEOS.capaVsl || WB.EU.estudio)
     GF.pixel(); GF.pixel('ViewContent', { content_name: 'webinario-aula' }); GF.passo('webinario-aula')
     document.querySelector('#form').addEventListener('focusin', function () { GF.pixel('ComecouCadastro'); GF.passo('comecou') }, { once: true })
     wbFormulario(document.getElementById('form'), 'webinario-perpetuo', function () { GF.pixel('Lead', { content_name: 'webinario' }); WB.ir('../horario/') })
