@@ -1,4 +1,4 @@
-import{eK as Rt,M as ot,S as $t,z as ei,j as M,r as K,P as Rr,eH as tr,D as ti,eL as Fr,eM as ri,n as ct}from"./globalfly-app.js?v=60933c11dab5";/**
+import{eK as Rt,M as ot,S as $t,z as ei,j as M,r as K,P as Rr,eH as tr,D as ti,eL as Fr,eM as ri,n as ct}from"./globalfly-app.js?v=4cdf9535997b";/**
      * @license
      * KLineChart v10.0.3
      * Copyright (c) 2019 lihu.
